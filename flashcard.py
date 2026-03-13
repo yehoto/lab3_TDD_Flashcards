@@ -1,4 +1,5 @@
 import random
+import os 
 
 class Flashcard:
     def __init__(self, word: str, translation: str):
@@ -25,3 +26,8 @@ class Dictionary:
         if not self.cards:
             return None
         return random.choice(self.cards)
+    
+    def save_to_file(self, filename):
+        with open(filename, 'w', encoding='utf-8') as f:
+            for card in self.cards:
+                f.write(f"{card.word},{card.translation}\n")
