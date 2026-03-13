@@ -21,3 +21,8 @@ def test_translate_found():
     d = Dictionary()
     d.add_card(Flashcard("dog", "собака"))
     assert d.translate("dog") == "собака"
+
+def test_translate_not_found():
+    d = Dictionary()
+    d.add_card(Flashcard("dog", "собака"))
+    assert d.translate("bad") is None
