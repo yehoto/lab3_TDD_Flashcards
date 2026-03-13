@@ -87,3 +87,9 @@ def test_save_and_load_cycle():
     assert d2.count() == 2
     assert d2.translate("dog") == "собака"
     assert d2.translate("cat") == "кот"
+
+def test_find_by_english():
+    d = Dictionary()
+    d.add_card(Flashcard("dog", "собака"))
+    result = d.find("dog")
+    assert result == ("dog", "собака")
