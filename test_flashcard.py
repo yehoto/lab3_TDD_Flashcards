@@ -1,6 +1,8 @@
 import pytest
 from flashcard import Flashcard
 from flashcard import Dictionary
+import tempfile
+import os
 
 def test_flashcard_creation():
     card = Flashcard("dog", "собака")
@@ -39,3 +41,15 @@ def test_get_random_card_returns_card():
     d.add_card(card2)
     random_card = d.get_random_card()
     assert random_card in (card1, card2)
+
+def test_save_to_file_creates_file():
+    d = Dictionary()
+    d.add_card(Flashcard("dog", "собака"))
+    with tempfile.NamedTemporaryFile(mode='w', delete=False, encoding='utf-8') as tmp:
+        tmp.close()
+        d.save_to_file(tmp.name)
+        assert os.path.exists(tmp.name)
+        with open(tmp.name, 'r', encoding='utf-8') as f:
+            content = f.read().strip()
+        os.unlink(tmp.name)
+    assert content == "dog,собака"
