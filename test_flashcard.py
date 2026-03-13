@@ -99,3 +99,11 @@ def test_find_by_russian():
     d.add_card(Flashcard("dog", "собака"))
     result = d.find("собака")
     assert result == ("dog", "собака")
+
+def test_find_case_insensitive():
+    d = Dictionary()
+    d.add_card(Flashcard("Dog", "Собака"))
+    result = d.find("dog")
+    assert result == ("Dog", "Собака")
+    result = d.find("собака")
+    assert result == ("Dog", "Собака")
