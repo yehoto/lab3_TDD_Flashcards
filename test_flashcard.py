@@ -62,3 +62,14 @@ def test_load_from_file_empty_file():
         d.load_from_file(tmp.name)
         os.unlink(tmp.name)
     assert d.count() == 0
+
+def test_load_from_file_with_data():
+    d = Dictionary()
+    with tempfile.NamedTemporaryFile(mode='w', delete=False, encoding='utf-8') as tmp:
+        tmp.write("dog,собака\ncat,кот\n")
+        tmp.close()
+        d.load_from_file(tmp.name)
+        os.unlink(tmp.name)
+    assert d.count() == 2
+    assert d.translate("dog") == "собака"
+    assert d.translate("cat") == "кот"
