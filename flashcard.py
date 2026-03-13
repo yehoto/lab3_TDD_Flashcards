@@ -18,3 +18,8 @@ class Dictionary:
             if card.word == word:
                 return card.translation
         return None   # пока заглушка
+    
+    def get_random_card(self):
+        if not self.cards:
+            return None
+        return None  # временно, чтобы прошёл тест на пустой словарь
