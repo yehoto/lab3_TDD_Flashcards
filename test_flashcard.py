@@ -30,3 +30,12 @@ def test_translate_not_found():
 def test_get_random_card_from_empty_dict():
     d = Dictionary()
     assert d.get_random_card() is None
+
+def test_get_random_card_returns_card():
+    d = Dictionary()
+    card1 = Flashcard("dog", "собака")
+    card2 = Flashcard("cat", "кот")
+    d.add_card(card1)
+    d.add_card(card2)
+    random_card = d.get_random_card()
+    assert random_card in (card1, card2)
