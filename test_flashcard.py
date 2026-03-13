@@ -53,3 +53,12 @@ def test_save_to_file_creates_file():
             content = f.read().strip()
         os.unlink(tmp.name)
     assert content == "dog,собака"
+
+def test_load_from_file_empty_file():
+    d = Dictionary()
+    with tempfile.NamedTemporaryFile(mode='w', delete=False, encoding='utf-8') as tmp:
+        tmp.write("")
+        tmp.close()
+        d.load_from_file(tmp.name)
+        os.unlink(tmp.name)
+    assert d.count() == 0
