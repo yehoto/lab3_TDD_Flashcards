@@ -2,3 +2,10 @@ class Flashcard:
     def __init__(self, word: str, translation: str):
         self.word = word
         self.translation = translation
+
+class Dictionary:
+    def __init__(self):
+        self.cards = []
+
+    def count(self):
+        return len(self.cards)
