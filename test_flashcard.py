@@ -26,3 +26,7 @@ def test_translate_not_found():
     d = Dictionary()
     d.add_card(Flashcard("dog", "собака"))
     assert d.translate("bad") is None
+
+def test_get_random_card_from_empty_dict():
+    d = Dictionary()
+    assert d.get_random_card() is None
