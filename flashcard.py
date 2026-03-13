@@ -9,3 +9,6 @@ class Dictionary:
 
     def count(self):
         return len(self.cards)
+    
+    def add_card(self, card):
+        self.cards.append(card)
