@@ -12,3 +12,9 @@ class Dictionary:
     
     def add_card(self, card):
         self.cards.append(card)
+
+    def translate(self, word):
+        for card in self.cards:
+            if card.word == word:
+                return card.translation
+        return None   # пока заглушка
