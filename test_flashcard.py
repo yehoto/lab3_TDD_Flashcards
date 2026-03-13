@@ -10,3 +10,9 @@ def test_flashcard_creation():
 def test_dictionary_initial_count():
     d = Dictionary()
     assert d.count() == 0
+
+def test_add_card_increases_count():
+    d = Dictionary()
+    card = Flashcard("cat", "кот")
+    d.add_card(card)
+    assert d.count() == 1
