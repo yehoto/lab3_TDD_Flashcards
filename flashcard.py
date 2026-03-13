@@ -45,3 +45,9 @@ class Dictionary:
                 if len(parts) == 2:
                     word, translation = parts
                     self.cards.append(Flashcard(word.strip(), translation.strip()))
+    
+    def find(self, text):
+        for card in self.cards:
+            if card.word == text:
+                return (card.word, card.translation)
+        return None
