@@ -39,6 +39,9 @@ class Dictionary:
         with open(filename, 'r', encoding='utf-8') as f:
             for line in f:
                 line = line.strip()
-                if line:
-                    # пока не парсим, просто заглушка
-                    pass
+                if not line:
+                    continue
+                parts = line.split(',', 1)
+                if len(parts) == 2:
+                    word, translation = parts
+                    self.cards.append(Flashcard(word.strip(), translation.strip()))
