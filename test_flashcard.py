@@ -73,3 +73,17 @@ def test_load_from_file_with_data():
     assert d.count() == 2
     assert d.translate("dog") == "собака"
     assert d.translate("cat") == "кот"
+
+def test_save_and_load_cycle():
+    d1 = Dictionary()
+    d1.add_card(Flashcard("dog", "собака"))
+    d1.add_card(Flashcard("cat", "кот"))
+    with tempfile.NamedTemporaryFile(mode='w', delete=False, encoding='utf-8') as tmp:
+        tmp.close()
+        d1.save_to_file(tmp.name)
+        d2 = Dictionary()
+        d2.load_from_file(tmp.name)
+        os.unlink(tmp.name)
+    assert d2.count() == 2
+    assert d2.translate("dog") == "собака"
+    assert d2.translate("cat") == "кот"
