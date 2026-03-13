@@ -107,3 +107,8 @@ def test_find_case_insensitive():
     assert result == ("Dog", "Собака")
     result = d.find("собака")
     assert result == ("Dog", "Собака")
+
+def test_find_not_found():
+    d = Dictionary()
+    d.add_card(Flashcard("dog", "собака"))
+    assert d.find("cat") is None
