@@ -1,3 +1,5 @@
+import random
+
 class Flashcard:
     def __init__(self, word: str, translation: str):
         self.word = word
@@ -22,4 +24,4 @@ class Dictionary:
     def get_random_card(self):
         if not self.cards:
             return None
-        return None  # временно, чтобы прошёл тест на пустой словарь
+        return random.choice(self.cards)
