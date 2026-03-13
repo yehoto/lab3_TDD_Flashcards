@@ -16,3 +16,8 @@ def test_add_card_increases_count():
     card = Flashcard("cat", "кот")
     d.add_card(card)
     assert d.count() == 1
+
+def test_translate_found():
+    d = Dictionary()
+    d.add_card(Flashcard("dog", "собака"))
+    assert d.translate("dog") == "собака"
