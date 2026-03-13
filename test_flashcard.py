@@ -93,3 +93,9 @@ def test_find_by_english():
     d.add_card(Flashcard("dog", "собака"))
     result = d.find("dog")
     assert result == ("dog", "собака")
+
+def test_find_by_russian():
+    d = Dictionary()
+    d.add_card(Flashcard("dog", "собака"))
+    result = d.find("собака")
+    assert result == ("dog", "собака")
