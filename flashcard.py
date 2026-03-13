@@ -48,6 +48,6 @@ class Dictionary:
     
     def find(self, text):
         for card in self.cards:
-            if card.word == text:
+            if card.word == text or card.translation == text:
                 return (card.word, card.translation)
         return None
